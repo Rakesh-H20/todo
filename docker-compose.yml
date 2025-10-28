@@ -1,0 +1,25 @@
+
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5000:5000"
+    networks:
+      - todo-net
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_BASE=/api
+    networks:
+      - todo-net
+
+networks:
+  todo-net:
+    driver: bridge
